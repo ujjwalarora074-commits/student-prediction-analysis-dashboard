@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduPredict | Login</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: #0f0f13;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-image:
+        radial-gradient(ellipse at 80% 10%, rgba(0,210,255,.08) 0%, transparent 55%),
+        radial-gradient(ellipse at 20% 90%, rgba(76,175,80,.08) 0%, transparent 55%);
+    }
+
+    .card {
+      width: 100%;
+      max-width: 430px;
+      margin: 20px;
+      padding: 50px 44px 44px;
+      background: rgba(24,24,30,.95);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 20px;
+      box-shadow: 0 24px 60px rgba(0,0,0,.55);
+    }
+
+    .logo {
+      font-size: 2.8rem;
+      font-weight: 800;
+      letter-spacing: -1px;
+      text-align: center;
+      background: linear-gradient(90deg, #00d2ff, #4CAF50);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .tagline {
+      text-align: center;
+      color: #6b7280;
+      font-size: .95rem;
+      font-weight: 300;
+      margin: 6px 0 38px;
+    }
+
+    .field { margin-bottom: 20px; }
+
+    .field label {
+      display: block;
+      font-size: .85rem;
+      color: #9ca3af;
+      margin-bottom: 8px;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 13px 16px;
+      background: #1c1c28;
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 10px;
+      color: #e5e7eb;
+      font-family: 'Outfit', sans-serif;
+      font-size: 1rem;
+      transition: border-color .2s, box-shadow .2s;
+    }
+
+    .field input:focus {
+      outline: none;
+      border-color: #00d2ff;
+      box-shadow: 0 0 0 3px rgba(0,210,255,.12);
+    }
+
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 14px;
+      margin-top: 10px;
+      background: linear-gradient(90deg, #00d2ff, #3a7bd5);
+      border: none;
+      border-radius: 10px;
+      color: #fff;
+      font-family: 'Outfit', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      cursor: pointer;
+      box-shadow: 0 4px 18px rgba(0,210,255,.28);
+      transition: transform .2s, box-shadow .2s, opacity .2s;
+    }
+
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,210,255,.38); }
+    .btn:disabled { opacity: .6; cursor: not-allowed; transform: none; }
+
+    .error-box {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255,23,68,.08);
+      border: 1px solid rgba(255,23,68,.25);
+      color: #ff5370;
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-size: .9rem;
+      margin-bottom: 20px;
+    }
+    .error-box.show { display: flex; }
+
+    .hint {
+      margin-top: 28px;
+      padding: 12px 16px;
+      background: rgba(255,255,255,.03);
+      border: 1px solid rgba(255,255,255,.06);
+      border-radius: 8px;
+      color: #6b7280;
+      font-size: .82rem;
+      text-align: center;
+      line-height: 1.7;
+    }
+
+    code {
+      background: rgba(255,255,255,.06);
+      color: #9ca3af;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-family: monospace;
+      font-size: .9em;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="logo">EduPredict</div>
+    <p class="tagline">Enterprise AI Forecasting Portal</p>
+
+    <div class="error-box" id="error-box">
+      <span>⚠</span>
+      <span id="error-msg">Invalid credentials.</span>
+    </div>
+
+    <div class="field">
+      <label for="username">Administrator Username</label>
+      <input id="username" type="text" placeholder="Enter username…" autocomplete="username">
+    </div>
+
+    <div class="field">
+      <label for="password">Portal Password</label>
+      <input id="password" type="password" placeholder="Enter password…" autocomplete="current-password">
+    </div>
+
+    <button class="btn" id="login-btn" onclick="doLogin()">SECURE LOGIN →</button>
+
+    <div class="hint">
+      Demo credentials &nbsp;|&nbsp; User: <code>admin</code> &nbsp; Pass: <code>admin123</code>
+    </div>
+  </div>
+
+  <script>
+    // Allow pressing Enter to submit
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') doLogin();
+    });
+
+    function doLogin() {
+      var btn      = document.getElementById('login-btn');
+      var errBox   = document.getElementById('error-box');
+      var errMsg   = document.getElementById('error-msg');
+      var username = document.getElementById('username').value.trim();
+      var password = document.getElementById('password').value.trim();
+
+      if (!username || !password) {
+        errMsg.textContent = 'Please enter both username and password.';
+        errBox.classList.add('show');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Verifying…';
+      errBox.classList.remove('show');
+
+      fetch('/api/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username: username, password: password })
+      })
+      .then(function(res) { return res.json(); })
+      .then(function(data) {
+        if (data.ok) {
+          window.location.href = '/dashboard';
+        } else {
+          errMsg.textContent = data.error || 'Login failed.';
+          errBox.classList.add('show');
+          btn.disabled = false;
+          btn.textContent = 'SECURE LOGIN →';
+        }
+      })
+      .catch(function() {
+        errMsg.textContent = 'Cannot reach server. Make sure app.py is running.';
+        errBox.classList.add('show');
+        btn.disabled = false;
+        btn.textContent = 'SECURE LOGIN →';
+      });
+    }
+  </script>
+</body>
+</html>
